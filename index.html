@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seminar NU ver.4 | ระบบยื่นและจัดการเอกสารวิชาสัมมนา ภาควิชาคณิตศาสตร์ มหาวิทยาลัยนเรศวร</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- 1. LOGIN SCREEN -->
+  <div id="loginScreen" class="login-wrap">
+    <div class="login-glow"></div>
+    <div class="login-card">
+      <div class="login-head">
+        <div class="brand-mark">Σ</div>
+        <h1>Seminar NU <span style="color:var(--orange);font-size:15px;font-weight:600">ver.4</span></h1>
+        <p>ระบบยื่นและจัดการเอกสารวิชาสัมมนา ภาควิชาคณิตศาสตร์ มหาวิทยาลัยนเรศวร</p>
+        <div class="pill-nu">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>เฉพาะอีเมล @nu.ac.th เท่านั้น</span>
+        </div>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="loginEmail">อีเมลมหาวิทยาลัย (@nu.ac.th)</label>
+          <div class="input-wrap">
+            <svg class="icon icon-sm left-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <input id="loginEmail" class="input with-left" type="email" required placeholder="tanaree66@nu.ac.th" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="loginPassword">รหัสผ่าน</label>
+          <div class="input-wrap">
+            <svg class="icon icon-sm left-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="loginPassword" class="input with-left with-right" type="password" required placeholder="กรอกรหัสผ่าน" />
+            <button type="button" class="right-btn" onclick="togglePassword()" aria-label="แสดงรหัสผ่าน">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="loginError" class="error-box hidden"></div>
+        <button type="submit" class="btn btn-primary">เข้าสู่ระบบ</button>
+      </form>
+
+      <div class="quick-divider">
+        <p class="quick-title">เข้าสู่ระบบแบบทดสอบ (Quick Demo Access)</p>
+        <div class="quick-list">
+          <button type="button" class="quick-btn" onclick="quickLogin('student')">
+            <div class="quick-btn-left">
+              <div class="quick-ico">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div>
+                <div class="quick-name">นิสิต (@nu.ac.th) — ธนารีย์ ขัตติยะลา</div>
+                <div class="quick-email">tanaree66@nu.ac.th</div>
+              </div>
+            </div>
+            <svg class="icon icon-sm" style="color:var(--text-dim)" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <button type="button" class="quick-btn" onclick="quickLogin('advisor')">
+            <div class="quick-btn-left">
+              <div class="quick-ico">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></svg>
+              </div>
+              <div>
+                <div class="quick-name">อาจารย์ / แอดมิน (@nu.ac.th) — ผศ.ดร.สมชาย ใจดี</div>
+                <div class="quick-email">somchai.p@nu.ac.th (สลับโหมดได้)</div>
+              </div>
+            </div>
+            <svg class="icon icon-sm" style="color:var(--text-dim)" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+
+          <button type="button" class="quick-btn" onclick="quickLogin('staff')">
+            <div class="quick-btn-left">
+              <div class="quick-ico">
+                <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div>
+                <div class="quick-name">เจ้าหน้าที่ / แอดมินภาควิชา (@nu.ac.th)</div>
+                <div class="quick-email">staff.math@nu.ac.th</div>
+              </div>
+            </div>
+            <svg class="icon icon-sm" style="color:var(--text-dim)" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <p class="login-foot">สำหรับนิสิตและบุคลากรมหาวิทยาลัยนเรศวรเท่านั้น (ไม่มีระบบสมัครสมาชิก)</p>
+    </div>
+  </div>
+
+  <!-- 2. MAIN APP SHELL -->
+  <div id="appShell" class="app-shell hidden">
+    <div id="sidebarBackdrop" class="sidebar-backdrop" onclick="toggleSidebar(false)"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-row">
+          <div class="brand-sm">Σ</div>
+          <div class="brand-text">
+            <h2>Seminar NU <span style="color:var(--orange);font-size:11px;font-weight:600">ver.4</span></h2>
+            <p id="sidebarTermText">ภาคเรียนที่ 2/2569</p>
+          </div>
+        </div>
+        <button class="menu-toggle" style="width:30px;height:30px" onclick="toggleSidebar(false)" aria-label="ปิดเมนู">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Role Switcher (แสดงเมื่อบัญชีมีสิทธิ์อาจารย์+แอดมิน) -->
+      <div id="roleSwitcherWrap" class="role-switcher-wrap hidden">
+        <div class="role-switcher-label">สลับโหมดมุมมอง</div>
+        <div class="role-switcher">
+          <button id="swAdvisorBtn" type="button" onclick="switchViewMode('advisor')">อาจารย์ที่ปรึกษา</button>
+          <button id="swStaffBtn" type="button" onclick="switchViewMode('staff')">เจ้าหน้าที่/แอดมิน</button>
+        </div>
+      </div>
+
+      <nav id="sidebarNav" class="sidebar-nav"></nav>
+
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <div id="sidebarAvatar" class="avatar-box">ธ</div>
+          <div class="user-meta">
+            <div id="sidebarName" class="u-name">ธนารีย์ ขัตติยะลา</div>
+            <div id="sidebarEmail" class="u-mail">tanaree66@nu.ac.th</div>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          <span>ออกจากระบบ</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" onclick="toggleSidebar(true)" aria-label="เปิดเมนู">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <h1 id="pageTitle" class="page-title">หน้าแรก / ภาพรวม</h1>
+        </div>
+
+        <div class="topbar-right">
+          <div class="search-box">
+            <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="globalSearch" class="search-input" type="text" placeholder="ค้นหาเอกสาร หรือนิสิต..." oninput="handleSearch(this.value)" />
+          </div>
+
+          <span id="topRolePill" class="role-pill">นิสิต</span>
+
+          <div class="notif-wrap">
+            <button class="icon-btn" onclick="toggleNotifications()" aria-label="การแจ้งเตือน">
+              <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span id="notifDot" class="notif-dot"></span>
+            </button>
+            <div id="notifDropdown" class="notif-dropdown hidden">
+              <div class="notif-head">
+                <span>การแจ้งเตือน</span>
+                <button onclick="markAllRead()">อ่านทั้งหมด</button>
+              </div>
+              <div id="notifList" class="notif-body"></div>
+            </div>
+          </div>
+
+          <button class="icon-btn" onclick="logout()" title="ออกจากระบบ" aria-label="ออกจากระบบ">
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main id="mainContent" class="content"></main>
+    </div>
+  </div>
+
+  <!-- 3. MODALS & TOAST -->
+  <div id="reviewModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h3 id="rvModalTitle" style="font-size:15px;font-weight:600">ตรวจเอกสาร</h3>
+          <p id="rvModalSub" style="font-size:12px;color:var(--text-muted);margin-top:2px"></p>
+        </div>
+        <button class="icon-btn" style="width:30px;height:30px" onclick="closeModal('reviewModal')">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="rvModalBody"></div>
+    </div>
+  </div>
+
+  <div id="previewModal" class="modal-backdrop hidden">
+    <div class="modal-box md">
+      <div class="modal-head">
+        <div>
+          <h3 id="pvTitle" style="font-size:15px;font-weight:600">ตัวอย่างเอกสาร</h3>
+          <p id="pvSub" style="font-size:12px;color:var(--text-muted);margin-top:2px"></p>
+        </div>
+        <button class="icon-btn" style="width:30px;height:30px" onclick="closeModal('previewModal')">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="pdf-paper">
+          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:10px">
+            <span style="font-size:12px;color:var(--orange);font-weight:600">ภาควิชาคณิตศาสตร์ มหาวิทยาลัยนเรศวร</span>
+            <span id="pvExt" class="tag">PDF</span>
+          </div>
+          <h4 id="pvDocName" style="font-size:15px;font-weight:600"></h4>
+          <p id="pvDesc" style="font-size:12.5px;color:var(--text-muted)"></p>
+          <div class="pdf-line" style="width:100%"></div>
+          <div class="pdf-line" style="width:92%"></div>
+          <div class="pdf-line" style="width:84%"></div>
+          <div class="pdf-line" style="width:65%"></div>
+          <div id="pvFeedback" class="doc-feedback hidden"></div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-orange btn-sm" onclick="showToast('กำลังดาวน์โหลดไฟล์...', 'dot-green')">ดาวน์โหลดไฟล์</button>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('previewModal')">ปิด</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="uploadModal" class="modal-backdrop hidden">
+    <div class="modal-box sm">
+      <div class="modal-head">
+        <h3 style="font-size:15px;font-weight:600">อัปโหลดไฟล์เอกสาร (PDF)</h3>
+        <button class="icon-btn" style="width:30px;height:30px" onclick="closeModal('uploadModal')">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body stack" style="gap:12px">
+        <p id="upDocName" style="font-size:13px;color:var(--text-muted)"></p>
+        <div>
+          <label class="form-label">เลือกไฟล์จากเครื่อง (.pdf)</label>
+          <input id="upFileInput" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx" class="input" style="padding:8px" />
+        </div>
+        <p style="font-size:11px;color:var(--text-dim)">* ระบบต้นแบบจะบันทึกเป็นเวอร์ชันใหม่และเปลี่ยนสถานะเป็น "รอตรวจ" (สีเหลือง) ทันที</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-secondary btn-sm" onclick="closeModal('uploadModal')">ยกเลิก</button>
+        <button class="btn btn-orange btn-sm" onclick="confirmUpload()">ยืนยันการส่งเอกสาร</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="addCentralModal" class="modal-backdrop hidden">
+    <div class="modal-box sm">
+      <div class="modal-head">
+        <h3 style="font-size:15px;font-weight:600">เพิ่ม / อัปโหลดเอกสารกลาง</h3>
+        <button class="icon-btn" style="width:30px;height:30px" onclick="closeModal('addCentralModal')">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="confirmAddCentral(event)">
+        <div class="modal-body stack" style="gap:12px">
+          <div>
+            <label class="form-label">ชื่อเอกสารกลาง</label>
+            <input id="newCentralTitle" class="input" type="text" required placeholder="เช่น แบบฟอร์ม สม.05 ใบแจ้งเลื่อนสอบ" />
+          </div>
+          <div>
+            <label class="form-label">หมวดหมู่</label>
+            <select id="newCentralCat" class="select">
+              <option value="แบบฟอร์ม">แบบฟอร์ม</option>
+              <option value="คู่มือและเกณฑ์">คู่มือและเกณฑ์</option>
+              <option value="เทมเพลต">เทมเพลต</option>
+            </select>
+          </div>
+          <div>
+            <label class="form-label">ประเภทไฟล์</label>
+            <select id="newCentralExt" class="select">
+              <option value="PDF">PDF</option>
+              <option value="DOCX">DOCX</option>
+              <option value="ZIP (LaTeX)">ZIP (LaTeX)</option>
+              <option value="PPTX">PPTX</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('addCentralModal')">ยกเลิก</button>
+          <button type="submit" class="btn btn-orange btn-sm">เพิ่มเอกสารกลาง</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="addUserModal" class="modal-backdrop hidden">
+    <div class="modal-box sm">
+      <div class="modal-head">
+        <h3 style="font-size:15px;font-weight:600">เพิ่มบัญชีนิสิต (@nu.ac.th)</h3>
+        <button class="icon-btn" style="width:30px;height:30px" onclick="closeModal('addUserModal')">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form onsubmit="confirmAddStudent(event)">
+        <div class="modal-body stack" style="gap:12px">
+          <div>
+            <label class="form-label">รหัสนิสิต</label>
+            <input id="newStuId" class="input" type="text" required placeholder="เช่น 66310501" />
+          </div>
+          <div>
+            <label class="form-label">ชื่อ-นามสกุล</label>
+            <input id="newStuName" class="input" type="text" required placeholder="เช่น นางสาวกนกวรรณ มีสุข" />
+          </div>
+          <div>
+            <label class="form-label">อีเมลมหาวิทยาลัย (@nu.ac.th)</label>
+            <input id="newStuEmail" class="input" type="email" required placeholder="kanokwan66@nu.ac.th" />
+          </div>
+          <div>
+            <label class="form-label">อาจารย์ที่ปรึกษา</label>
+            <select id="newStuAdvisor" class="select">
+              <option value="ผศ.ดร.สมชาย ใจดี">ผศ.ดร.สมชาย ใจดี</option>
+              <option value="รศ.ดร.นภาลัย จันทร์เพ็ญ">รศ.ดร.นภาลัย จันทร์เพ็ญ</option>
+              <option value="อ.ดร.วิชญ์ พงศ์พัฒน์">อ.ดร.วิชญ์ พงศ์พัฒน์</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-foot">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="closeModal('addUserModal')">ยกเลิก</button>
+          <button type="submit" class="btn btn-orange btn-sm">เพิ่มบัญชีนิสิต</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
